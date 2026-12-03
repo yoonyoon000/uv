@@ -15,10 +15,10 @@
 /* VOICE  설명 없는 종이 한 장. 조용하고, 낯설다.
    IDEA   빛을 끄면 종이가 알갱이로 부서지고, 어둠 속에서 알갱이가 모여 선이 된다.
    PICTURE 흑백 입자 사진처럼, 램프가 닿는 곳에만 흰 알갱이가 뭉친다.
-   COLOUR 종이 #e7e6e2, 먹 #121212 / 어둠 #0a0a0a, 알갱이 #ececea. 색은 쓰지 않는다.
+   COLOUR 낮: 옛 책 종이 #efe7d4, 먹 #1b1813 / 밤: 어둠 #0a0a0a, 알갱이 #ececea.
    TYPE   IBM Plex Sans KR 300/400, 작게.
    LAYOUT 화면 = 종이. 왼쪽 위 지시문과 판독란, 가운데 고민 칸, 왼쪽 아래 해석. */
-html,body{margin:0;height:100%;overflow:hidden;background:#e7e6e2;color-scheme:light;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#efe7d4;color-scheme:light;overscroll-behavior:none}
 *{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 body{font:400 16px/1.6 "Song Myung","IBM Plex Sans KR",serif;touch-action:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:none;image-rendering:pixelated}
@@ -27,8 +27,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
 #next{right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}
 #galBtn{left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom))}
 #end{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:2px}
-#end .ctl{position:static;color:rgba(236,236,234,.62)}
-body.lit #end .ctl{color:rgba(18,18,18,.5)}
+#end{gap:10px;align-items:center}
+#end .ctl{position:static;color:#1b1813;font-size:19px;border:1px solid rgba(27,24,19,.55);padding:7px 16px;min-height:44px;background:rgba(239,231,212,.85);touch-action:manipulation}
+#end .ctl:active{background:#1b1813;color:#efe7d4}
 [hidden]{display:none!important}
 /* 겹쳐 뜨는 화면들: 손가락도 받는다 */
 .ov{position:fixed;inset:0;background:#0a0a0a;color:#ececea;word-break:keep-all;touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
@@ -72,7 +73,7 @@ body.lit #end .ctl{color:rgba(18,18,18,.5)}
 <button class="ctl" id="next" type="button">다음 →</button>
 <button class="ctl" id="galBtn" type="button">보관함</button>
 <div id="end" hidden>
-  <button class="ctl" id="lightBtn" type="button">불 켜기</button>
+  <button class="ctl" id="lightBtn" type="button">불 끄기</button>
   <button class="ctl" id="saveBtn" type="button">기록</button>
   <button class="ctl" id="againBtn" type="button">다시</button>
   <button class="ctl" id="galBtn2" type="button">보관함</button>
@@ -109,12 +110,12 @@ const $ = id => document.getElementById(id);
 const FONT = '"IBM Plex Sans KR", system-ui, sans-serif';
 const PF = '"Song Myung", "IBM Plex Sans KR", serif';
 const PROMPTS = [
-  '고민을 쓰시오. 검은 잉크로, 크게.',
-  '이제부터 투명 잉크입니다. 가장 무거운 글자에 동그라미를 치시오.',
-  '지우고 싶은 부분에 줄을 그으시오.',
-  '고민 옆에, 지금 기댈 수 있는 것을 그리시오.',
-  '고민 전체를 한 번에 감싸시오.',
-  '펜으로 화면을 두 번 두드려 불을 끄시오.'
+  '고민을 작성하시오',
+  '무거운 부분에 동그라미 치시오',
+  '지우고 싶은 부분에 줄을 그으시오',
+  '기댈 수 있는 것을 그리시오',
+  '고민 전체를 감싸시오',
+  '두 번 두드려 불을 끄시오'
 ];
 const ROWS = [
   { name: '동그라미', yes: '닫혀 있어요', no: '열려 있어요' },
@@ -214,11 +215,20 @@ function resize() {
 function makeGrain() {
   const g = layers.grain.x; g.clearRect(0, 0, W, H);
   let s = 7; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
-  for (let i = 0; i < W * H / 40; i++) { g.fillStyle = `rgba(20,20,20,${rnd() * .07})`; g.fillRect(rnd() * W, rnd() * H, 1, 1); }
+  for (let i = 0; i < W * H / 40; i++) { g.fillStyle = `rgba(70,50,20,${rnd() * .07})`; g.fillRect(rnd() * W, rnd() * H, 1, 1); }
+  for (let i = 0; i < 40; i++) { g.strokeStyle = `rgba(110,80,40,${.03 + rnd() * .04})`; g.lineWidth = .6; g.beginPath(); const x = rnd() * W, y = rnd() * H; g.moveTo(x, y); g.quadraticCurveTo(x + rnd() * 30 - 15, y + rnd() * 30 - 15, x + rnd() * 40 - 20, y + rnd() * 40 - 20); g.stroke(); }
   const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .8);
-  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.09)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  vg.addColorStop(0, 'rgba(90,60,20,0)'); vg.addColorStop(1, 'rgba(90,60,20,.12)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
 }
-const box = () => ({ x: W * .16, y: H * .28, w: W * .68, h: H * .4 });
+/* 책 페이지 배치 */
+function page() {
+  const m = Math.round(Math.max(14, Math.min(34, W * .025))), capH = 92;
+  const fx = m, fy = m, fw = W - 2 * m, fh = H - m - capH;
+  const ix = fx + 9, iy = fy + 9, iw = fw - 18, ih = fh - 18;
+  const hh = 60, sh = Math.round(Math.max(88, Math.min(150, ih * .2)));
+  return { m, capH, fx, fy, fw, fh, ix, iy, iw, ih, hh, sh, stripY: iy + hh, mainY: iy + hh + sh };
+}
+const box = () => { const P = page(); return { x: P.ix, y: P.mainY, w: P.iw, h: P.iy + P.ih - P.mainY }; };
 function wrap(x, text, maxW) { const out = []; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; }
 function circNum(c, n, x, y, r, col, seed = n) {
   let s = seed * 9301 + 49297; const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
@@ -239,21 +249,81 @@ function wear(c, x0, y0, w, h, amt) { // 인쇄 잉크가 군데군데 빠진 �
 }
 function markLine(c, yes, x, y, col) { c.save(); c.strokeStyle = col; c.lineWidth = 1.5; c.beginPath(); if (yes) { c.moveTo(x, y); c.lineTo(x + 18, y); } else { c.moveTo(x, y); c.lineTo(x + 7, y); c.moveTo(x + 11, y); c.lineTo(x + 18, y); } c.stroke(); c.restore(); }
 function codeMarks(c, m, x, y, col) { for (let i = 0; i < 4; i++) markLine(c, m[i].yes, x + i * 26, y, col); }
-function renderPrint() {
-  const p = layers.print.x; p.clearRect(0, 0, W, H);
-  const ink = 'rgba(18,18,18,.78)', faint = 'rgba(18,18,18,.38)';
-  p.fillStyle = faint; p.font = '300 12px ' + FONT; p.fillText('No. ' + pad(recNo), L0(), T0());
-  if (!S.result) {
-    const n = Math.min(S.step, 5);
-    circNum(p, n + 1, L0() + 14, T0() + 34, 14, 'rgba(18,18,18,.85)');
-    p.fillStyle = ink; p.font = '20px ' + PF;
-    wrap(p, PROMPTS[n], Math.min(W * .62, 620)).forEach((l, i) => p.fillText(l, L0() + 40, T0() + 41 + i * 30));
-    wear(p, L0() - 4, T0() + 12, Math.min(W * .62, 620) + 60, 70, .025);
+const INK = '#1b1813';
+function spaced(p, text, cx, y, gap) { const ws = [...text].map(ch => p.measureText(ch).width), tot = ws.reduce((a, b) => a + b, 0) + gap * (ws.length - 1); let x = cx - tot / 2; [...text].forEach((ch, i) => { p.fillText(ch, x, y); x += ws[i] + gap; }); return tot; }
+function spiral(p, cx, cy, r, dir) { p.beginPath(); for (let t = 0; t <= Math.PI * 3.2; t += .15) { const rr = r * (1 - t / (Math.PI * 3.6)), a = dir * t; const x = cx + rr * Math.cos(a), y = cy + rr * Math.sin(a); t ? p.lineTo(x, y) : p.moveTo(x, y); } p.stroke(); }
+function flourish(p, x0, x1, cy, dir) { // dir 1: 오른쪽으로 뻗음
+  const L = x1 - x0;
+  p.beginPath(); p.moveTo(x0, cy);
+  p.bezierCurveTo(x0 + L * .2, cy - 14, x0 + L * .35, cy + 12, x0 + L * .55, cy);
+  p.bezierCurveTo(x0 + L * .7, cy - 9, x0 + L * .82, cy + 7, x1, cy); p.stroke();
+  spiral(p, dir > 0 ? x1 : x0, cy - 5, 7, dir);
+  p.beginPath(); p.moveTo(x0 + L * .3, cy + 3); p.bezierCurveTo(x0 + L * .36, cy + 12, x0 + L * .46, cy + 12, x0 + L * .48, cy + 6); p.stroke();
+}
+function glyph(p, x, y, s) { p.beginPath(); p.moveTo(x, y); p.lineTo(x + s, y); p.lineTo(x + s, y + s * 1.2); p.moveTo(x + s * .2, y + s * .7); p.lineTo(x + s * .55, y + s * 1.2); p.stroke(); }
+function pen(p, tx, ty, len, ang) { // 펜촉이 (tx,ty), 각도 ang 방향으로 몸통
+  const c = Math.cos(ang), s2 = Math.sin(ang), nx = -s2, ny = c, w = 4;
+  const a = [tx + c * 9, ty + s2 * 9], b = [tx + c * len, ty + s2 * len];
+  p.beginPath(); p.moveTo(tx, ty); p.lineTo(a[0] + nx * w, a[1] + ny * w); p.lineTo(a[0] - nx * w, a[1] - ny * w); p.closePath(); p.stroke();
+  p.beginPath(); p.moveTo(a[0] + nx * w, a[1] + ny * w); p.lineTo(b[0] + nx * w, b[1] + ny * w); p.lineTo(b[0] - nx * w, b[1] - ny * w); p.lineTo(a[0] - nx * w, a[1] - ny * w); p.stroke();
+  p.save(); p.lineWidth = .7; for (let k = 14; k < len - 2; k += 3.2) { const q = [tx + c * k, ty + s2 * k]; p.beginPath(); p.moveTo(q[0] - nx * w * .2, q[1] - ny * w * .2); p.lineTo(q[0] - nx * w, q[1] - ny * w); p.stroke(); } p.restore();
+}
+function wobbleEllipse(p, cx, cy, rx, ry, a0, a1, seed) { let s3 = seed; const rnd = () => ((s3 = (s3 * 9301 + 49297) % 233280) / 233280); p.beginPath(); for (let i = 0; i <= 40; i++) { const a = a0 + (a1 - a0) * i / 40, k = 1 + (rnd() - .5) * .05, x = cx + rx * k * Math.cos(a), y = cy + ry * k * Math.sin(a); i ? p.lineTo(x, y) : p.moveTo(x, y); } p.stroke(); }
+function pict(p, i, x, y, w, h) { // 칸 하나의 선화. 좌표는 칸 안 비율
+  const U = u => x + u * w / 100, V = v => y + v * h / 100, g = Math.min(w, h) * .13;
+  p.save(); p.strokeStyle = INK; p.lineWidth = 1.5; p.lineCap = p.lineJoin = 'round';
+  const glyphs = () => { glyph(p, U(26), V(36), g); glyph(p, U(43), V(36), g); glyph(p, U(60), V(36), g); };
+  if (i === 0) {
+    p.beginPath(); p.moveTo(U(12), V(78)); p.lineTo(U(70), V(78)); p.lineTo(U(88), V(48)); p.lineTo(U(30), V(48)); p.closePath(); p.stroke();
+    p.save(); p.lineWidth = .7; for (let k = 0; k < 7; k++) { p.beginPath(); p.moveTo(U(14 + k * 2), V(80 + k * .0)); p.lineTo(U(14 + k * 2 + 54), V(80)); } p.restore();
+    p.beginPath(); p.moveTo(U(30), V(66)); p.quadraticCurveTo(U(36), V(56), U(41), V(64)); p.quadraticCurveTo(U(46), V(72), U(52), V(60)); p.stroke();
+    pen(p, U(52), V(60), Math.min(w, h) * .62, -1.05);
+  } else if (i === 1) { glyphs(); wobbleEllipse(p, U(43) + g / 2, V(36) + g * .6, g * 1.25, g * 1.2, -2.2, 3.9, 7); }
+  else if (i === 2) { glyphs(); p.beginPath(); p.moveTo(U(16), V(70)); p.lineTo(U(84), V(30)); p.stroke(); }
+  else if (i === 3) {
+    glyph(p, U(14), V(36), g); glyph(p, U(31), V(36), g);
+    const cx = U(70), b = V(80), s4 = Math.min(w, h) * .5;
+    p.beginPath(); p.moveTo(cx, b - s4); p.lineTo(cx, b); p.moveTo(cx, b - s4 * .45); p.lineTo(cx + s4 * .5, b - s4 * .45); p.lineTo(cx + s4 * .5, b); p.stroke();
+    p.save(); p.lineWidth = .7; for (let k = 1; k < 6; k++) { p.beginPath(); p.moveTo(cx + 2, b - s4 * .45 + k * 2.6); p.lineTo(cx + s4 * .5 - 2, b - s4 * .45 + k * 2.6); p.stroke(); } p.restore();
+  } else if (i === 4) { glyphs(); wobbleEllipse(p, U(50) + g * .2, V(36) + g * .6, w * .36, h * .32, -2.6, 3.5, 3); }
+  else {
+    pen(p, U(50), V(66), Math.min(w, h) * .52, -1.45);
+    p.save(); p.setLineDash([3, 3]); for (const r of [8, 15, 22]) { p.beginPath(); p.ellipse(U(50), V(70), r * 1.6, r * .55, 0, 0, Math.PI * 2); p.stroke(); } p.restore();
   }
-  const b = box();
-  p.strokeStyle = 'rgba(18,18,18,.22)'; p.lineWidth = 1; p.strokeRect(b.x + .5, b.y + .5, b.w, b.h);
-  plate(p, '고민', b.x, b.y - 9, 13, '#e7e6e2', 'rgba(18,18,18,.8)'); wear(p, b.x, b.y - 30, 60, 26, .018);
-  if (S.result && S.lit) { p.fillStyle = faint; p.fillText('판독', b.x, b.y + b.h + 32); codeMarks(p, S.result.marks, b.x + 40, b.y + b.h + 28, 'rgba(18,18,18,.7)'); }
+  p.restore();
+}
+function renderPrint() {
+  const p = layers.print.x, P = page(); p.clearRect(0, 0, W, H);
+  p.strokeStyle = INK; p.fillStyle = INK;
+  // 이중 테두리
+  p.lineWidth = 3.2; p.strokeRect(P.fx + 1.6, P.fy + 1.6, P.fw - 3.2, P.fh - 3.2);
+  p.lineWidth = 1; p.strokeRect(P.ix - 3.5, P.iy - 3.5, P.iw + 7, P.ih + 7);
+  // 제목 띠
+  const cy = P.iy + P.hh / 2, bw = Math.min(300, P.iw * .38), bx = W / 2 - bw / 2, bh = 36;
+  p.lineWidth = 1.6; p.strokeRect(bx, cy - bh / 2, bw, bh); p.lineWidth = .8; p.strokeRect(bx + 4, cy - bh / 2 + 4, bw - 8, bh - 8);
+  p.font = '21px ' + PF; p.textBaseline = 'middle'; spaced(p, 'No. ' + pad(recNo), W / 2, cy + 1, 4); p.textBaseline = 'alphabetic';
+  p.font = '14px ' + PF; p.fillText('─', bx + 16, cy + 1); p.fillText('─', bx + bw - 30, cy + 1);
+  p.lineWidth = 1.3; flourish(p, P.ix + 18, bx - 12, cy, -1); p.save(); p.translate(W, 0); p.scale(-1, 1); flourish(p, P.ix + 18, bx - 12, cy, -1); p.restore();
+  p.lineWidth = 2; p.beginPath(); p.moveTo(P.ix, P.stripY); p.lineTo(P.ix + P.iw, P.stripY); p.stroke();
+  // 여섯 칸 그림 줄
+  const cw = P.iw / 6, n = S.result ? -1 : Math.min(S.step, 5);
+  for (let i = 0; i < 6; i++) {
+    const x = P.ix + i * cw;
+    if (i) { p.lineWidth = 2; p.beginPath(); p.moveTo(x, P.stripY); p.lineTo(x, P.mainY); p.stroke(); }
+    p.save(); p.globalAlpha = n === -1 || i === n ? 1 : i < n ? .28 : .45;
+    pict(p, i, x + 6, P.stripY + 6, cw - 12, P.sh - 12);
+    p.font = '15px ' + PF; p.fillStyle = INK; p.fillText(String(i + 1), x + 8, P.mainY - 8);
+    p.restore();
+    if (i === n) { p.lineWidth = 1; p.strokeRect(x + 5, P.stripY + 5, cw - 10, P.sh - 10); }
+  }
+  p.lineWidth = 2; p.beginPath(); p.moveTo(P.ix, P.mainY); p.lineTo(P.ix + P.iw, P.mainY); p.stroke();
+  p.font = '15px ' + PF; p.fillText('고민', P.ix + 8, P.iy + P.ih - 8);
+  // 아래 설명과 쪽 번호
+  const y0 = P.fy + P.fh;
+  p.font = '20px ' + PF;
+  if (!S.result) { const tw = p.measureText(PROMPTS[n]).width, x0 = W / 2 - (tw + 38) / 2; circNum(p, n + 1, x0 + 14, y0 + 40, 14, INK); p.fillText(PROMPTS[n], x0 + 38, y0 + 47); }
+  else if (S.lit) { p.fillText('판독', P.fx + 4, y0 + 47); codeMarks(p, S.result.marks, P.fx + 52, y0 + 41, INK); }
+  wear(p, 0, 0, W, H, .0016);
 }
 function renderUVPrint() {
   const u = layers.uvp.x; u.clearRect(0, 0, W, H);
@@ -281,7 +351,12 @@ cv.addEventListener('pointerdown', e => {
   const tnow = performance.now(), dbl = lastTap && tnow - lastTap.t < 420 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 60;
   lastTap = dbl ? null : { t: tnow, x: e.clientX, y: e.clientY };
   if (dbl && S.step === 5 && S.darkTo === 0 && !S.result) { lightsOff(); return; }
-  if (darkReady()) { S.lampOn = true; hum(true); if (dbl && !S.flood && !S.result) startFlood(); return; }
+  if (darkReady()) {
+    S.lampOn = true; hum(true);
+    if (dbl && !S.flood && !S.result) startFlood();
+    else if (dbl && S.result && readDone()) lightsOn();
+    return;
+  }
   if (S.step <= 4 && S.darkTo === 0 && !S.result) {
     S.cur = { kind: S.step === 0 ? 'ink' : 'uv', step: S.step, pts: [S.ptr] };
     S.strokes.push(S.cur); seg(S.cur, S.ptr, S.ptr);
@@ -312,24 +387,25 @@ function hum(on) { if (!hg) return; try { hg.gain.setTargetAtTime(on ? .03 : 0, 
 function setStep(n) { S.step = n; renderPrint(); $('next').hidden = n >= 5; $('galBtn').hidden = n !== 0 || S.strokes.length > 0; }
 function goDark(on) { S.darkFrom = S.dark; S.darkTo = on ? 1 : 0; S.darkT0 = performance.now(); click(); }
 function lightsOff() { if (ac && ac.state === 'suspended') ac.resume(); goDark(true); }
+function lightsOn() { S.lit = true; S.lampOn = false; document.body.classList.add('lit'); hum(false); renderPrint(); goDark(false); setTimeout(() => { if (S.lit) $('end').hidden = false; }, DARK_MS * .6); }
 function startFlood() { if (S.flood || !darkReady()) return; S.floodT0 = performance.now(); S.flood = 1; hum(true); setTimeout(judge, 1100); }
 penBtn($('next'), () => setStep(S.step + 1));
 $('lightBtn').addEventListener('click', () => {
-  S.lit = !S.lit; document.body.classList.toggle('lit', S.lit); $('lightBtn').textContent = S.lit ? '불 끄기' : '불 켜기';
-  renderPrint(); goDark(!S.lit); hum(!S.lit);
+  S.lit = false; document.body.classList.remove('lit'); $('end').hidden = true;
+  renderPrint(); goDark(true);
 });
 $('saveBtn').addEventListener('click', openSave);
 $('againBtn').addEventListener('click', () => {
   Object.assign(S, { strokes: [], cur: null, dark: 0, darkTo: 0, flood: 0, result: null, lit: false, wet: [], lampOn: false, savedNo: null });
-  document.body.classList.remove('lit'); $('lightBtn').textContent = '불 켜기'; $('end').hidden = true;
+  document.body.classList.remove('lit'); $('end').hidden = true;
   hum(false); setStep(0); renderUVPrint(); rebuildStrokes(); fetchNext();
 });
 /* ---------- 판독 ---------- */
-const STEP_MS = 1900, START_MS = 500, DARK_MS = 2600;
+const STEP_MS = 1900, START_MS = 500, DARK_MS = 2600, READ_MS = START_MS + 4 * STEP_MS + 4800;
+const readDone = () => S.result && performance.now() - S.resT0 > READ_MS;
 function judge() {
   S.result = { marks: readMarks() }; S.resT0 = performance.now();
   renderPrint(); renderUVPrint();
-  setTimeout(() => { $('end').hidden = false; }, START_MS + 4 * STEP_MS + 5200);
 }
 const ease = t => t < 0 ? 0 : t > 1 ? 1 : t * t * (3 - 2 * t);
 function floodLevel(now) {
@@ -341,7 +417,7 @@ function floodLevel(now) {
 function focusOf(el) { if (el === Infinity) return 0; const k = Math.floor((el - START_MS) / STEP_MS); return k >= 0 && k < 4 ? k + 1 : 0; }
 /* ---------- 그리기 ---------- */
 function drawPaper(c, now) {
-  c.fillStyle = '#e7e6e2'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#efe7d4'; c.fillRect(0, 0, W, H);
   c.drawImage(layers.grain.c, 0, 0, W, H); c.drawImage(layers.print.c, 0, 0, W, H); c.drawImage(layers.ink.c, 0, 0, W, H);
   // 젖은 투명 잉크: 아주 옅은 선이 잠깐 비쳤다가 마른다
   const WET = 320; S.wet = S.wet.filter(w => now - w[2] < WET);
@@ -396,7 +472,8 @@ function compose(c, now, forSnap) {
   c.save(); c.imageSmoothingEnabled = false; c.drawImage(layers.dith.c, 0, 0, W, H); c.restore();
   if (lv < 1) return;
   c.save(); c.shadowColor = 'rgba(0,0,0,.95)'; c.shadowBlur = 10;
-  if (!S.flood && !forSnap) { c.font = '18px ' + PF; c.fillStyle = 'rgba(236,236,234,.62)'; c.fillText('펜을 화면에서 조금 띄우시오.', L0(), T0() + 40); c.fillText('두 번 두드리면 모두 비춥니다.', L0(), T0() + 68); }
+  if (!S.flood && !forSnap) { c.font = '18px ' + PF; c.fillStyle = 'rgba(236,236,234,.62)'; c.fillText('펜을 띄워 비추시오', L0(), T0() + 40); c.fillText('두 번 두드려 모두 비추시오', L0(), T0() + 68); }
+  if (S.result && readDone() && !forSnap) { c.font = '18px ' + PF; c.fillStyle = 'rgba(236,236,234,.75)'; const t = '두 번 두드려 불을 켜시오', tw = c.measureText(t).width; c.fillText(t, W - L0() - tw, H - Math.max(40, H * .05)); }
   c.restore();
   if (S.result) drawReading(c, forSnap ? Infinity : now - S.resT0);
 }
