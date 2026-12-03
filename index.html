@@ -8,14 +8,14 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="서식 No.">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#070522">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400&family=Song+Myung&display=swap" rel="stylesheet">
 <style>
 /* VOICE  설명 없는 종이 한 장. 조용하고, 낯설다.
    IDEA   빛을 끄면 종이가 알갱이로 부서지고, 어둠 속에서 알갱이가 모여 선이 된다.
    PICTURE 흑백 입자 사진처럼, 램프가 닿는 곳에만 흰 알갱이가 뭉친다.
-   COLOUR 낮: 옛 책 종이 #efe7d4, 먹 #1b1813 / 밤: 어둠 #0a0a0a, 알갱이 #ececea.
+   COLOUR 낮: 옛 책 종이 #efe7d4, 먹 #1b1813 / 밤: 어둠 #070522, 알갱이 #ecf7ff.
    TYPE   IBM Plex Sans KR 300/400, 작게.
    LAYOUT 화면 = 종이. 왼쪽 위 지시문과 판독란, 가운데 고민 칸, 왼쪽 아래 해석. */
 html,body{margin:0;height:100%;overflow:hidden;background:#efe7d4;color-scheme:light;overscroll-behavior:none}
@@ -32,38 +32,38 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:
 #end .ctl:active{background:#1b1813;color:#efe7d4}
 [hidden]{display:none!important}
 /* 겹쳐 뜨는 화면들: 손가락도 받는다 */
-.ov{position:fixed;inset:0;background:#0a0a0a;color:#ececea;word-break:keep-all;touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
-.ov .ctl{position:static;color:rgba(236,236,234,.75);touch-action:manipulation}
-.ov .ctl:focus-visible{outline:1px solid rgba(236,236,234,.6)}
-.plate{display:inline-block;background:#ececea;color:#0a0a0a;padding:2px 9px 1px;font-size:15px;line-height:1.5}
+.ov{position:fixed;inset:0;background:#070522;color:#ecf7ff;word-break:keep-all;touch-action:pan-y;overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:5}
+.ov .ctl{position:static;color:rgba(236,247,255,.75);touch-action:manipulation}
+.ov .ctl:focus-visible{outline:1px solid rgba(236,247,255,.6)}
+.plate{display:inline-block;background:#ecf7ff;color:#070522;padding:2px 9px 1px;font-size:15px;line-height:1.5}
 #save{display:flex;align-items:center;justify-content:center;padding:24px}
 #save .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center;max-width:1000px;width:100%}
-#save img{width:100%;display:block;border:1px solid rgba(236,236,234,.14);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
-#save small{display:block;color:rgba(236,236,234,.45);font:300 13px/1.5 "IBM Plex Sans KR",sans-serif;margin-top:8px}
+#save img{width:100%;display:block;border:1px solid rgba(236,247,255,.14);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+#save small{display:block;color:rgba(236,247,255,.45);font:300 13px/1.5 "IBM Plex Sans KR",sans-serif;margin-top:8px}
 #save label{display:block;font-size:20px;margin:16px 0 10px}
-#nick{width:100%;font:400 20px "Song Myung",serif;color:#ececea;background:none;border:0;border-bottom:1px solid rgba(236,236,234,.5);padding:6px 2px;border-radius:0;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
-#nick:focus{border-bottom-color:#ececea}
-#saveMsg{min-height:1.6em;margin:14px 0 4px;color:rgba(236,236,234,.8)}
+#nick{width:100%;font:400 20px "Song Myung",serif;color:#ecf7ff;background:none;border:0;border-bottom:1px solid rgba(236,247,255,.5);padding:6px 2px;border-radius:0;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#nick:focus{border-bottom-color:#ecf7ff}
+#saveMsg{min-height:1.6em;margin:14px 0 4px;color:rgba(236,247,255,.8)}
 .row{display:flex;gap:4px;flex-wrap:wrap;margin-left:-14px}
 @media(max-width:700px){#save .in{grid-template-columns:minmax(0,1fr)}}
 #gal{padding:max(20px,env(safe-area-inset-top)) max(18px,4vw) 40px}
 #gal header{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 #gal header .sp{flex:1}
-#gal .count{color:rgba(236,236,234,.5);font-size:15px}
+#gal .count{color:rgba(236,247,255,.5);font-size:15px}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
 .card{all:unset;display:block;cursor:pointer;touch-action:manipulation}
-.card canvas{width:100%;display:block;image-rendering:pixelated;border:1px solid rgba(236,236,234,.1)}
+.card canvas{width:100%;display:block;image-rendering:pixelated;border:1px solid rgba(236,247,255,.1)}
 .card .meta{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:16px}
-.card .meta span:last-child{color:rgba(236,236,234,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.card:focus-visible canvas{outline:1px solid #ececea}
-#empty{color:rgba(236,236,234,.5);padding:40px 0}
+.card .meta span:last-child{color:rgba(236,247,255,.55);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card:focus-visible canvas{outline:1px solid #ecf7ff}
+#empty{color:rgba(236,247,255,.5);padding:40px 0}
 #det{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
-#det canvas{width:100%;display:block;image-rendering:pixelated;border:1px solid rgba(236,236,234,.1)}
+#det canvas{width:100%;display:block;image-rendering:pixelated;border:1px solid rgba(236,247,255,.1)}
 #det h2{font-weight:400;font-size:28px;margin:0 0 2px}
-#det .when{color:rgba(236,236,234,.45);font:300 13px "IBM Plex Sans KR",sans-serif;margin-bottom:18px}
+#det .when{color:rgba(236,247,255,.45);font:300 13px "IBM Plex Sans KR",sans-serif;margin-bottom:18px}
 #det ol{list-style:none;padding:0;margin:0 0 18px}
 #det li{display:flex;gap:10px;align-items:baseline;padding:4px 0;font-size:17px}
-#det li b{font-weight:400;min-width:4.4em;color:rgba(236,236,234,.6)}
+#det li b{font-weight:400;min-width:4.4em;color:rgba(236,247,255,.6)}
 #det p{font-size:18px;line-height:1.75;margin:0 0 14px}
 @media(max-width:760px){#det{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -329,9 +329,29 @@ function renderUVPrint() {
   const u = layers.uvp.x; u.clearRect(0, 0, W, H);
 }
 /* ---------- 획 그리기 ---------- */
+function crayon(x, s, a, b) { // 크레용·목탄 같은 검은 펜: 거친 가장자리, 군데군데 비치는 종이
+  const n0 = s.pts.length, taper = Math.min(1, .35 + n0 / 14), w = (2.6 + b[2] * 7) * taper, r = w / 2;
+  const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.ceil(L / .8));
+  if (!s.seed) s.seed = (Math.random() * 1e9) | 0;
+  let q = (s.seed + n0 * 7919) >>> 0; const rnd = () => { q ^= q << 13; q >>>= 0; q ^= q >>> 17; q ^= q << 5; q >>>= 0; return q / 4294967296; };
+  x.save(); x.fillStyle = '#17140f';
+  const ux = L ? (b[0] - a[0]) / L : 1, uy = L ? (b[1] - a[1]) / L : 0, nx = -uy, ny = ux;
+  for (let k = 0; k <= n; k++) {
+    const t = k / n, px = a[0] + (b[0] - a[0]) * t, py = a[1] + (b[1] - a[1]) * t;
+    x.globalAlpha = .93; x.beginPath(); x.arc(px, py, r * (.6 + rnd() * .08), 0, 7); x.fill();
+    for (let m = 0; m < 3; m++) { const rr = r * (.6 + rnd() * .45), an = rnd() * 6.283, sz = .7 + rnd() * 1.2; x.globalAlpha = .3 + rnd() * .55; x.fillRect(px + Math.cos(an) * rr, py + Math.sin(an) * rr, sz, sz); }
+  }
+  // 펜 방향을 따라 짧게 긁힌 결 (종이가 비친다)
+  x.globalCompositeOperation = 'destination-out'; x.strokeStyle = '#000'; x.lineCap = 'round';
+  for (let k = 0; k < n * .15; k++) {
+    const t = rnd(), off = (rnd() * 2 - 1) * r * .62, len = 2 + rnd() * 5, px = a[0] + (b[0] - a[0]) * t + nx * off, py = a[1] + (b[1] - a[1]) * t + ny * off;
+    x.globalAlpha = .45 + rnd() * .45; x.lineWidth = .6 + rnd() * .6; x.beginPath(); x.moveTo(px - ux * len / 2, py - uy * len / 2); x.lineTo(px + ux * len / 2, py + uy * len / 2); x.stroke();
+  }
+  x.restore();
+}
 function seg(s, a, b) {
   const w = s.kind === 'ink' ? 1.4 + b[2] * 4.2 : 2.4 + b[2] * 5;
-  if (s.kind === 'ink') { const x = layers.ink.x; x.strokeStyle = '#121212'; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke(); return; }
+  if (s.kind === 'ink') { crayon(layers.ink.x, s, a, b); return; }
   const x = layers['g' + s.step].x; x.lineCap = x.lineJoin = 'round';
   x.shadowColor = 'rgba(255,255,255,.9)'; x.shadowBlur = 26; x.strokeStyle = 'rgba(255,255,255,.55)'; x.lineWidth = w * 2.2; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
   x.shadowBlur = 0; x.strokeStyle = '#fff'; x.lineWidth = w * .8; x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
@@ -440,8 +460,15 @@ function drawField(now, forSnap) {
   const fl = forSnap ? 1 : floodLevel(now), el = forSnap ? Infinity : now - S.resT0;
   const lamp = !forSnap && S.lampOn && S.ptr;
   f.globalCompositeOperation = 'lighter';
-  if (lamp) { const [x, y] = S.ptr, g = f.createRadialGradient(x, y, 0, x, y, 260); g.addColorStop(0, 'rgba(255,255,255,.2)'); g.addColorStop(.45, 'rgba(255,255,255,.07)'); g.addColorStop(1, 'rgba(255,255,255,0)'); f.fillStyle = g; f.fillRect(0, 0, W, H); }
-  if (fl > 0) { const b = box(), cx = b.x + b.w / 2, cy = b.y + b.h / 2, g = f.createRadialGradient(cx, cy, 0, cx, cy, Math.max(b.w, b.h) * .7); g.addColorStop(0, `rgba(255,255,255,${.045 * fl})`); g.addColorStop(1, 'rgba(255,255,255,0)'); f.fillStyle = g; f.fillRect(0, 0, W, H); }
+  // 채널 나눔: 빨강 = 램프가 닿은 자홍빛 원, 파랑 = 새어 나온 푸른빛, 초록 = 형광 잉크
+  if (lamp) {
+    const [x, y] = S.ptr;
+    let g = f.createRadialGradient(x, y, 0, x, y, 430); g.addColorStop(0, 'rgba(0,0,255,.5)'); g.addColorStop(.5, 'rgba(0,0,255,.18)'); g.addColorStop(1, 'rgba(0,0,255,0)'); f.fillStyle = g; f.fillRect(0, 0, W, H);
+    g = f.createRadialGradient(x, y, 0, x, y, 165); g.addColorStop(0, 'rgba(255,0,0,.62)'); g.addColorStop(.72, 'rgba(255,0,0,.5)'); g.addColorStop(1, 'rgba(255,0,0,0)'); f.fillStyle = g; f.fillRect(0, 0, W, H);
+  }
+  if (fl > 0) { const b = box(), cx = b.x + b.w / 2, cy = b.y + b.h / 2, R = Math.max(b.w, b.h) * .8;
+    let g = f.createRadialGradient(cx, cy, 0, cx, cy, R); g.addColorStop(0, `rgba(0,0,255,${.2 * fl})`); g.addColorStop(1, `rgba(0,0,255,${.05 * fl})`); f.fillStyle = g; f.fillRect(0, 0, W, H);
+    g = f.createRadialGradient(cx, cy, 0, cx, cy, R * .55); g.addColorStop(0, `rgba(255,0,0,${.13 * fl})`); g.addColorStop(1, 'rgba(255,0,0,0)'); f.fillStyle = g; f.fillRect(0, 0, W, H); }
   f.globalCompositeOperation = 'source-over';
   const m = layers.fmask.x; m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, W, H);
   if (fl > 0) { m.fillStyle = `rgba(0,0,0,${fl})`; m.fillRect(0, 0, W, H); }
@@ -450,7 +477,8 @@ function drawField(now, forSnap) {
   const t = layers.ftmp.x; t.globalCompositeOperation = 'source-over'; t.clearRect(0, 0, W, H);
   for (let i = 1; i <= 4; i++) { t.globalAlpha = fo && fo !== i ? .22 : 1; t.drawImage(layers['g' + i].c, 0, 0, W, H); }
   t.globalAlpha = 1; t.drawImage(layers.uvp.c, 0, 0, W, H);
-  t.globalCompositeOperation = 'destination-in'; t.drawImage(layers.fmask.c, 0, 0, W, H); t.globalCompositeOperation = 'source-over';
+  t.globalCompositeOperation = 'destination-in'; t.drawImage(layers.fmask.c, 0, 0, W, H);
+  t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#00ff00'; t.fillRect(0, 0, W, H); t.globalCompositeOperation = 'source-over';
   f.globalCompositeOperation = 'lighter'; f.drawImage(layers.ftmp.c, 0, 0, W, H); f.globalCompositeOperation = 'source-over';
 }
 function dither(now, still) {
@@ -458,10 +486,19 @@ function dither(now, still) {
     noiseT = now; const n0 = FW * FH, k = (n0 * .012) | 0;
     for (let i = 0; i < k; i++) noise[(Math.random() * n0) | 0] = (Math.random() * 256) | 0;
   }
-  const off = 0, src = layers.field.x.getImageData(0, 0, FW, FH).data, d = dithImg.data, n = FW * FH;
+  const src = layers.field.x.getImageData(0, 0, FW, FH).data, d = dithImg.data, n = FW * FH, h2 = n >> 1, h3 = n >> 2;
+  const paperMode = !still && S.dark < 1;
   for (let i = 0, j = 0; i < n; i++, j += 4) {
-    const l = (src[j] * 3 + src[j + 1] * 5 + src[j + 2] * 2) / 10, v = l > noise[i + off] ? 236 : 10;
-    d[j] = v; d[j + 1] = v; d[j + 2] = v - 2;
+    if (paperMode) { // 종이가 남색 어둠으로 녹아든다
+      const l = (src[j] * 3 + src[j + 1] * 5 + src[j + 2] * 2) / 10;
+      if (l > noise[i]) { d[j] = 239; d[j + 1] = 231; d[j + 2] = 212; } else { d[j] = 7; d[j + 1] = 5; d[j + 2] = 34; }
+      continue;
+    }
+    const r = src[j], g = src[j + 1], b = src[j + 2];
+    if (g > noise[i]) { if (g > 190) { d[j] = 196; d[j + 1] = 255; d[j + 2] = 244; } else { d[j] = 52; d[j + 1] = 226; d[j + 2] = 208; } }
+    else if (r > noise[i + h2]) { if (r > 150) { d[j] = 250; d[j + 1] = 118; d[j + 2] = 214; } else { d[j] = 186; d[j + 1] = 58; d[j + 2] = 206; } }
+    else if (b > noise[i + h3]) { d[j] = 44; d[j + 1] = 36; d[j + 2] = 214; }
+    else { d[j] = 7; d[j + 1] = 5; d[j + 2] = 34; }
   }
   layers.dith.x.putImageData(dithImg, 0, 0);
 }
@@ -472,8 +509,8 @@ function compose(c, now, forSnap) {
   c.save(); c.imageSmoothingEnabled = false; c.drawImage(layers.dith.c, 0, 0, W, H); c.restore();
   if (lv < 1) return;
   c.save(); c.shadowColor = 'rgba(0,0,0,.95)'; c.shadowBlur = 10;
-  if (!S.flood && !forSnap) { c.font = '18px ' + PF; c.fillStyle = 'rgba(236,236,234,.62)'; c.fillText('펜을 띄워 비추시오', L0(), T0() + 40); c.fillText('두 번 두드려 모두 비추시오', L0(), T0() + 68); }
-  if (S.result && readDone() && !forSnap) { c.font = '18px ' + PF; c.fillStyle = 'rgba(236,236,234,.75)'; const t = '두 번 두드려 불을 켜시오', tw = c.measureText(t).width; c.fillText(t, W - L0() - tw, H - Math.max(40, H * .05)); }
+  if (!S.flood && !forSnap) { c.font = '18px ' + PF; c.fillStyle = 'rgba(236,247,255,.62)'; oText(c, '펜을 띄워 비추시오', L0(), T0() + 40); oText(c, '두 번 두드려 모두 비추시오', L0(), T0() + 68); }
+  if (S.result && readDone() && !forSnap) { c.font = '18px ' + PF; c.fillStyle = 'rgba(236,247,255,.75)'; const t = '두 번 두드려 불을 켜시오', tw = c.measureText(t).width; oText(c, t, W - L0() - tw, H - Math.max(40, H * .05)); }
   c.restore();
   if (S.result) drawReading(c, forSnap ? Infinity : now - S.resT0);
 }
@@ -487,6 +524,9 @@ function evidence(c, r, alpha) {
   else if (e.kind === 'dot' && e.p) { const [x, y] = e.p; c.beginPath(); c.moveTo(x - 14, y); c.lineTo(x - 4, y); c.moveTo(x + 4, y); c.lineTo(x + 14, y); c.moveTo(x, y - 14); c.lineTo(x, y - 4); c.moveTo(x, y + 4); c.lineTo(x, y + 14); c.stroke(); }
   c.restore();
 }
+function oText(c, t, x, y) { // 검은 테두리를 두른 글씨
+  if (!t) return; c.save(); c.shadowBlur = 0; c.lineJoin = 'round'; c.miterLimit = 2; c.strokeStyle = '#000'; c.lineWidth = 7; c.strokeText(t, x, y); c.restore(); c.fillText(t, x, y);
+}
 const typed = (s, ms) => s.slice(0, Math.max(0, Math.floor(ms / 34)));
 function anchorOf(r, i) {
   const e = r.ev, st = S.strokes.find(q => q.step === i + 1);
@@ -497,17 +537,17 @@ function anchorOf(r, i) {
 function drawReading(c, el) {
   const mk = S.result.marks, x = L0(), y0 = T0(), fo = focusOf(el);
   c.save(); c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(0,0,0,.95)'; c.shadowBlur = 12;
-  plate(c, '판독', x, y0 + 2, 14, '#000', '#ececea');
+  plate(c, '판독', x, y0 + 2, 14, '#000', '#ecf7ff');
   for (let i = 0; i < 4; i++) {
     const t = el - START_MS - i * STEP_MS; if (t < 0) break;
-    const r = mk[i], R = ROWS[i], y = y0 + 44 + i * 36, on = fo === i + 1 || el === Infinity;
-    const col = on ? '#ececea' : 'rgba(236,236,234,.62)';
+    const r = mk[i], R = ROWS[i], y = y0 + 44 + i * 36, on = fo === i + 1 || el === Infinity || el > START_MS + 4 * STEP_MS;
+    const col = on ? '#ecf7ff' : 'rgba(236,247,255,.72)';
     evidence(c, r, fo === i + 1 ? Math.min(1, t / 300) : el === Infinity ? .7 : .35);
     const ap = anchorOf(r, i); if (ap) circNum(c, i + 1, ap[0], ap[1], 13, on ? '#fff' : 'rgba(255,255,255,.75)', i + 7);
     circNum(c, i + 1, x + 12, y - 6, 12, col, i + 7);
     markLine(c, r.yes, x + 32, y - 6, col);
     c.font = '19px ' + PF; c.fillStyle = col;
-    c.fillText(typed(R.name + '   ' + (r.has ? (r.yes ? R.yes : R.no) : '보이지 않아요'), t - 250), x + 60, y);
+    oText(c, typed(R.name + '   ' + (r.has ? (r.yes ? R.yes : R.no) : '보이지 않아요'), t - 250), x + 60, y);
   }
   const t2 = el - START_MS - 4 * STEP_MS;
   if (t2 >= 0) {
@@ -516,15 +556,15 @@ function drawReading(c, el) {
     const maxW = Math.min(W * .6, 600), A = wrap(c, CORE[k], maxW), B = wrap(c, SIDE[k2], maxW);
     const lines = [...A, '', ...B], LH = 32;
     let y = H - Math.max(72, H * .085) - lines.length * LH + LH, left = Math.floor(t2 / 30);
-    c.fillStyle = '#ececea';
-    for (const l of lines) { if (l) { c.fillText(l.slice(0, Math.max(0, left)), x, y); left -= l.length; } y += LH; }
+    c.fillStyle = '#ecf7ff';
+    for (const l of lines) { if (l) { oText(c, l.slice(0, Math.max(0, left)), x, y); left -= l.length; } y += LH; }
   }
   c.restore();
 }
 function snapshot() {
   const k = document.createElement('canvas'); k.width = W * dpr; k.height = H * dpr;
   const x = k.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); compose(x, performance.now(), true);
-  x.font = '300 12px ' + FONT; x.fillStyle = 'rgba(236,236,234,.45)'; x.fillText('No. ' + pad(recNo), W - 90, T0());
+  x.font = '300 12px ' + FONT; x.fillStyle = 'rgba(236,247,255,.45)'; x.fillText('No. ' + pad(recNo), W - 90, T0());
   return k.toDataURL('image/png');
 }
 function frame(now) {
@@ -592,9 +632,9 @@ function renderRec(cv2, r, cssW) {
     x.shadowBlur = 0; x.strokeStyle = '#fff'; x.lineWidth = Math.max(1, 4 * k); path(); x.stroke();
   }
   const im = x.getImageData(0, 0, cssW, cssH), d = im.data;
-  for (let j = 0; j < d.length; j += 4) { const v = (d[j] * 3 + d[j + 1] * 5 + d[j + 2] * 2) / 10 > Math.random() * 255 ? 236 : 10; d[j] = d[j + 1] = v; d[j + 2] = v - 2; d[j + 3] = 255; }
+  for (let j = 0; j < d.length; j += 4) { const l = (d[j] * 3 + d[j + 1] * 5 + d[j + 2] * 2) / 10; if (l > Math.random() * 255) { if (l > 190) { d[j] = 196; d[j + 1] = 255; d[j + 2] = 244; } else { d[j] = 52; d[j + 1] = 226; d[j + 2] = 208; } } else if (Math.random() < .035) { d[j] = 44; d[j + 1] = 36; d[j + 2] = 214; } else { d[j] = 7; d[j + 1] = 5; d[j + 2] = 34; } d[j + 3] = 255; }
   x.putImageData(im, 0, 0);
-  r.bits.forEach((b, i) => markLine(x, b, 10 + i * 24, cssH - 12, 'rgba(236,236,234,.85)'));
+  r.bits.forEach((b, i) => markLine(x, b, 10 + i * 24, cssH - 12, 'rgba(236,247,255,.85)'));
 }
 /* 기록 화면 */
 function openSave() {
